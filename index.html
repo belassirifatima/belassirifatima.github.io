@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fatima zohra Bel assiri - Software Engineer Student</title>
+    <title>Fatima zohra Bel assiri - Junior Software Engineer</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
@@ -165,6 +165,10 @@
             color: var(--text-primary);
             background: var(--card-bg);
             box-shadow: var(--glow-purple);
+        }
+
+        .nav-toggle {
+            display: none;
         }
 
         /* Hero Section */
@@ -547,17 +551,6 @@
             transition: all 0.3s ease;
             position: relative;
         }
-         .timeline-contentE {
-            padding: 2.5rem;
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
-            border: 1px solid var(--card-border);
-            transition: all 0.3s ease;
-            position: relative;
-            max-width: 600px;
-            margin: 0 auto; 
-        }
 
         .timeline-content:hover {
             transform: translateY(-5px);
@@ -723,13 +716,82 @@
 
         /* Mobile Responsiveness */
         @media (max-width: 768px) {
+            .github-button {
+                margin-left: min(170px, calc(100% - 112px));
+            }
+
+            .nav-container {
+                padding: 0.75rem 1rem;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                border: 1px solid var(--card-border);
+                background: var(--card-bg);
+                color: var(--text-primary);
+                font-size: 1.2rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .nav-toggle[aria-expanded="true"] {
+                background: var(--gradient-main);
+                box-shadow: var(--glow-purple);
+            }
+
+            .nav-toggle:focus-visible,
+            .nav-links a:focus-visible {
+                outline: 2px solid var(--accent-cyan);
+                outline-offset: 2px;
+            }
+
             .nav-links {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0.25rem;
+                padding: 1rem;
+                max-height: calc(100vh - 70px);
+                overflow-y: auto;
+                background: rgba(5, 5, 7, 0.98);
+                border-bottom: 1px solid var(--card-border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.7rem 1rem;
             }
 
             .about-content {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 2rem;
+            }
+
+            .contact-info {
+                padding: 1.25rem;
+            }
+
+            .contact-item {
+                gap: 0.75rem;
+                padding: 0.75rem;
+            }
+
+            .contact-link {
+                min-width: 0;
+                overflow-wrap: anywhere;
             }
 
             .timeline::before {
@@ -826,7 +888,10 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo">Fatima zohra Bel assiri</div>
-            <ul class="nav-links">
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#Education" class="nav-link">Education</a></li>
@@ -848,7 +913,7 @@
                 </div>
             </div>
             <h1>Fatima zohra Bel assiri</h1>
-            <p class="hero-subtitle">Software Engineering Student looking for an End-of-Study Internship</p>
+            <p class="hero-subtitle">Junior Software Engineer | Web &amp; Mobile Application Development</p>
 
             <p class="hero-description">
                 Crafting innovative digital experiences with modern technologies.
@@ -880,7 +945,7 @@
                 <div class="contact-info">
                     <div class="contact-item">
                         <i class="fas fa-map-marker-alt"></i>
-                        <span>Al hoceima , Morocco</span>
+                        <span>Al Hoceima, Morocco</span>
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-phone"></i>
@@ -909,14 +974,13 @@
                 </div>
                 <div class="about-text">
                     <p>
-                       I am a motivated Software Engineering student in my final year at the National School of Applied Sciences in Al Hoceima,
-                        passionate about creating impactful and modern software solutions. 
-                        I have a strong foundation in computer science and hands-on experience in development,
-                        modern web technologies, and software design principles.
+                        Software Engineer with a background in Computer Science and Software Development, currently working at DAL Digital.
+                        Experienced in developing web and mobile applications, building frontend interfaces, integrating RESTful APIs,
+                        and working with relational databases.
                     </p>
                     <p>
-                    I am eager to apply my skills and contribute to meaningful projects through a End-of-Study Internship ,
-                    while continuing to learn and grow in a professional environment.
+                        Familiar with modern software development technologies and collaborative development environments.
+                        Passionate about building scalable, efficient, and maintainable software solutions.
                     </p>
                     <p>
                         When I'm not coding, I enjoy exploring new technologies, learning advanced software engineering
@@ -939,22 +1003,12 @@
 
             <div class="timeline-item fade-in">
                 <div class="timeline-content">
-                    <div class="timeline-date">2023 - 2026</div>
-                    <h3 class="timeline-title">State Engineer in Computer Science</h3>
-                    <div class="timeline-company">National School of Applied Sciences - Al Hoceima, Morocco</div>
+                    <div class="timeline-date">2021 - 2026</div>
+                    <h3 class="timeline-title">Engineering Degree in Computer Science – Software Development</h3>
+                    <div class="timeline-company">National School of Applied Sciences (ENSAH) - Al Hoceima, Morocco</div>
                     <div class="timeline-description">
-                        <p>Specialization in Software Engineering. Developed strong foundations in computer science, software design, and modern web technologies.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="timeline-item fade-in">
-                <div class="timeline-content">
-                    <div class="timeline-date">2021 - 2023</div>
-                    <h3 class="timeline-title"> Integrated Preparatory Classes</h3>
-                    <div class="timeline-company">National School of Applied Sciences, Al Hoceima, Morocco</div>
-                    <div class="timeline-description">
-                        <p> Integrated Preparatory Program .Focus on mathematics and physics.</p>
+                        <p>Developed strong foundations in computer science, software design, and modern web technologies.</p>
+                        <p>Includes the Integrated Preparatory Classes (2021 - 2023), focused on mathematics and physics.</p>
                     </div>
                 </div>
             </div>
@@ -979,21 +1033,53 @@
     <section id="experience" class="section">
         <div class="container">
             <h2 class="section-title">Experience</h2>
-            
-                
-                <div class="timeline-contentE">
-                <div class="timeline-date">Feb 2025 - Jul 2025</div>
-                <h3 class="timeline-title">End-of-Year Internship – .NET Developer</h3>
-                <div class="timeline-company">Tecaser Startup – Rabat, Morocco</div>
-                <div class="timeline-description">
-               <ul>
-                   <li>🖥️ Developed Attendance & Time Tracking Management System using ASP.NET Core</li>
-                   <li>🔗 Designed and implemented RESTful APIs for efficient data management and integration</li>
-                    <li>💾 Built database models and optimized queries using Entity Framework Core</li>
-                    <li>⚙️ Integrated business rules for pointage verification and automated error handling</li>
-               </ul>
-               </div>
+        <div class="timeline">
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-date">July 2026 - Present</div>
+                    <h3 class="timeline-title">Software Engineer</h3>
+                    <div class="timeline-company">DAL Digital – DAL Arabia Holding</div>
+                    <div class="timeline-description">
+                        <p>Contributing to the development of enterprise web and mobile applications across multiple projects:</p>
+                        <ul>
+                            <li>🖥️ <strong>Web development – Beem View 360:</strong> Continued the frontend work started as an intern, using Angular and PrimeNG</li>
+                            <li>📱 <strong>Mobile development – MOCP and Jeyad 360:</strong> Extended responsibilities to mobile development, first in Flutter on MOCP and currently in React Native and Expo on Jeyad 360</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-date">January 2026 - June 2026</div>
+                    <h3 class="timeline-title">Software Development Intern</h3>
+                    <div class="timeline-company">DAL Digital – DAL Arabia Holding</div>
+                    <div class="timeline-description">
+                        <ul>
+                            <li>🖥️ Participated in the development of the Beem View 360 enterprise platform, working on the Angular frontend and its integration with backend services</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-date">July 2025 - October 2025</div>
+                    <h3 class="timeline-title">Software Development Intern</h3>
+                    <div class="timeline-company">Tecaser Startup – Rabat, Morocco</div>
+                    <div class="timeline-description">
+                        <ul>
+                            <li>🖥️ Developed Attendance & Time Tracking Management System using ASP.NET Core</li>
+                            <li>🔗 Designed and implemented RESTful APIs using ASP.NET Core</li>
+                            <li>💾 Developed database models and queries using Entity Framework Core</li>
+                            <li>⚙️ Implemented business rules for attendance verification and automated error handling</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
         </div>
     </section>
     <!-- Skills Section -->
@@ -1002,14 +1088,17 @@
             <h2 class="section-title">Technical Arsenal</h2>
             <div class="skills-grid">
                 <div class="skill-category fade-in">
-                    <h3><i class="fas fa-code"></i> Languages</h3>
+                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">Java/Jakarta EE</span>
                         <span class="skill-tag">C/C++</span>
+                        <span class="skill-tag">C#</span>
                         <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Dart</span>
                         <span class="skill-tag">Python</span>
                         <span class="skill-tag">PHP</span>
-                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">HTML5/CSS3</span>
                         <span class="skill-tag">SQL</span>
                     </div>
                 </div>
@@ -1018,6 +1107,7 @@
                     <h3><i class="fas fa-tools"></i> Tools</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
                         <span class="skill-tag">JUnit</span>
                         <span class="skill-tag">REST APIs</span>
                     </div>
@@ -1026,10 +1116,19 @@
                 <div class="skill-category fade-in">
                     <h3><i class="fas fa-palette"></i> Frameworks</h3>
                     <div class="skill-tags">
+                        <span class="skill-tag">Angular</span>
+                        <span class="skill-tag">PrimeNG</span>
+                        <span class="skill-tag">React Native</span>
+                        <span class="skill-tag">Expo</span>
+                        <span class="skill-tag">Flutter</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Express.js</span>
                         <span class="skill-tag">Spring Boot</span>
                         <span class="skill-tag">.NET</span>
-                        <span class="skill-tag">ASP.NET</span>
-                        <span class="skill-tag">Entity Framework</span>
+                        <span class="skill-tag">ASP.NET Core</span>
+                        <span class="skill-tag">Entity Framework Core</span>
+                        <span class="skill-tag">Sequelize</span>
+                        <span class="skill-tag">JavaFX</span>
                         <span class="skill-tag">Bootstrap</span>
                         <span class="skill-tag">Odoo</span>
 
@@ -1055,6 +1154,7 @@
                         <span class="skill-tag">GitLab CI/CD</span>
                         <span class="skill-tag">AWS</span>
                         <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Shell Scripting</span>
                     </div>
                 </div>
 
@@ -1062,7 +1162,19 @@
                     <h3><i class="fas fa-database"></i> Databases</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">PostgreSQL</span>
                         <span class="skill-tag">Oracle DB</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">Redis</span>
+                    </div>
+                </div>
+
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-language"></i> Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Arabic: Native</span>
+                        <span class="skill-tag">French: Fluent</span>
+                        <span class="skill-tag">English: Conversational</span>
                     </div>
                 </div>
             </div>
@@ -1076,31 +1188,95 @@
             <div class="projects-grid">
                 <div class="project-card fade-in">
                     <div class="project-header">
-                        <h3 class="project-title">📱 Attendance Management App -In Progress</h3>
-                        <p class="project-description">Flutter mobile app with .NET API for attendance tracking</p>
+                        <h3 class="project-title">📱 Jeyad 360 – Cross-Platform Mobile Application</h3>
+                        <p class="project-description">Professional project at DAL Digital</p>
                     </div>
                     <div class="project-content">
                         <div class="project-tech">
-                            <span class="tech-tag">Flutter</span>
-                            <span class="tech-tag">.NET API</span>
-                            <span class="tech-tag">RabbitMQ</span>
-                            <span class="tech-tag">Celery</span>
-                            <span class="tech-tag">AWS S3</span>
-                            <span class="tech-tag">Tesseract OCR</span>
-                            <span class="tech-tag">Machine Learning</span>
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Expo</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">REST APIs</span>
                         </div>
-                        <p>Developed a mobile application in Flutter for attendance tracking, 
-                            consuming a .NET backend API with real-time project and time management features.</p>
-                            <a href="https://github.com/belassirifatima/TecaserTrackr_mobile" target="_blank" class="github-button">
-                          <img src="Github.png" alt="GitHub" class="github-icon">
-                        GitHub
+                        <ul>
+                            <li>Contributed to the development of a cross-platform mobile application for horse stable management using React Native and Expo.</li>
+                            <li>Implemented mobile application features and integrated backend APIs.</li>
+                            <li>Worked on reusable components, navigation, and responsive mobile interfaces.</li>
+                        </ul>
+                        <p>
+                       <a href="https://www.jeyad360.com/" target="_blank" rel="noopener noreferrer" class="github-button">
+                          <i class="fas fa-globe" aria-hidden="true"></i>
+                        Website
                        </a></p>
                     </div>
                 </div>
 
                 <div class="project-card fade-in">
                     <div class="project-header">
-                        <h3 class="project-title">🎓 Scientific Events Management System -In Progress</h3>
+                        <h3 class="project-title">📲 MOCP – Mobile Application</h3>
+                        <p class="project-description">Professional project at DAL Digital</p>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tech">
+                            <span class="tech-tag">Flutter</span>
+                            <span class="tech-tag">Dart</span>
+                            <span class="tech-tag">REST APIs</span>
+                        </div>
+                        <ul>
+                            <li>Contributed to mobile application development using Flutter.</li>
+                            <li>Implemented mobile-side features and integrated the application with backend services.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">🏢 Beem View 360 – Multi-Tenant Enterprise Management Platform</h3>
+                        <p class="project-description">Professional project at DAL Digital – frontend development</p>
+                    </div>
+                    <div class="project-content">
+                        <p>Platform technologies:</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Angular</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Express.js</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Sequelize</span>
+                            <span class="tech-tag">Redis</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                        <ul>
+                            <li>Contributed to the frontend development of a multi-tenant enterprise platform for project management, employee productivity, and executive decision support.</li>
+                            <li>Developed Angular modules, including Email Management, Notes, Approval Workflows, and Executive Dashboard.</li>
+                            <li>Integrated frontend features with backend REST APIs.</li>
+                        </ul>
+                        <p>
+                       <a href="https://beemview.com/" target="_blank" rel="noopener noreferrer" class="github-button">
+                          <i class="fas fa-globe" aria-hidden="true"></i>
+                        Website
+                       </a></p>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">📱 Attendance Management App</h3>
+                        <p class="project-description">Flutter mobile app with .NET API for attendance tracking</p>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tech">
+                            <span class="tech-tag">Flutter</span>
+                            <span class="tech-tag">.NET API</span>
+                        </div>
+                        <p>Developed a mobile application in Flutter for attendance tracking, 
+                            consuming a .NET backend API with real-time project and time management features.</p>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">🎓 Scientific Events Management System</h3>
                         <p class="project-description">Odoo-based platform for managing conferences, congresses, and workshops</p>
                     </div>
                     <div class="project-content">
@@ -1215,7 +1391,7 @@
             <h2 class="section-title">Let’s Build the Future Together</h2>
             <div class="contact-content">
                 <p class="contact-text">
-                    Ready to bring ideas to life? Whether you’re looking for a motivated intern or 
+                    Ready to bring ideas to life? Whether you need a software engineer or
                     a collaborator on exciting tech projects, I’d love to connect!
                 </p>
 
@@ -1259,6 +1435,46 @@
                     });
                 }
             });
+        });
+
+        // Mobile menu
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navLinks');
+
+        function setMenuOpen(open) {
+            const hadFocus = navMenu.contains(document.activeElement);
+            navMenu.classList.toggle('open', open);
+            navToggle.setAttribute('aria-expanded', String(open));
+            navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            navToggle.querySelector('i').className = open ? 'fas fa-times' : 'fas fa-bars';
+            // Closing hides the focused link, so hand focus back to the button
+            if (!open && hadFocus) navToggle.focus({ preventScroll: true });
+        }
+
+        const isMenuOpen = () => navMenu.classList.contains('open');
+
+        navToggle.addEventListener('click', () => setMenuOpen(!isMenuOpen()));
+        navMenu.addEventListener('click', (e) => {
+            const link = e.target.closest('a');
+            if (!isMenuOpen() || !link) return;
+            setMenuOpen(false);
+            // Continue keyboard navigation from the chosen section
+            const section = document.querySelector(link.getAttribute('href'));
+            section.tabIndex = -1;
+            section.style.outline = 'none';
+            section.focus({ preventScroll: true });
+        });
+        document.addEventListener('click', (e) => {
+            if (isMenuOpen() && !e.target.closest('.navbar')) setMenuOpen(false);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isMenuOpen()) {
+                setMenuOpen(false);
+                navToggle.focus({ preventScroll: true });
+            }
+        });
+        window.matchMedia('(min-width: 769px)').addEventListener('change', (e) => {
+            if (e.matches && isMenuOpen()) setMenuOpen(false);
         });
 
         // Scroll progress bar
@@ -1386,7 +1602,7 @@
             setTimeout(() => {
                 const subtitle = document.querySelector('.hero-subtitle');
                 if (subtitle) {
-                    typeWriter(subtitle, 'Software Engineering Student looking for an End-of-Study Internship', 80);
+                    typeWriter(subtitle, 'Junior Software Engineer | Web & Mobile Application Development', 80);
                 }
             }, 2000);
 
